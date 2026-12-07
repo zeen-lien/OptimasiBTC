@@ -12,7 +12,7 @@
 | **Program Studi** | S1 Teknik Informatika |
 | **Fakultas** | Fakultas Sains dan Teknologi (FST) |
 | **Universitas** | Universitas Islam Nahdlatul Ulama (UNISNU) Jepara |
-| **Dosen Pembimbing** | Teguh Tamrin, S.Kom., M.Kom. (NIDN: 0620127603) |
+| **Dosen Pembimbing** | Teguh Tamrin, S.Kom., M.Kom. (NIY: 4 761220 17 235) |
 | **Tahun** | 2026 |
 | **GitHub Repo** | https://github.com/zeen-lien/OptimasiBTC |
 | **Branch Aktif** | `study2-volatility` |
@@ -73,41 +73,29 @@ jurnal/
 │       └── DAFTAR ISI ghei.docx        # Contoh daftar isi dari teman lain
 │
 ├── 02_Pengajuan_Judul/             # Berkas pengajuan judul Study 2
-│   ├── PENGAJUAN_JUDUL_STUDY2.md   # Source of truth (Markdown)
 │   ├── PENGAJUAN_JUDUL_STUDY2.docx # Output Word resmi
 │   └── done/                       # ✅ Pengajuan judul sudah ACC dospem
 │       └── Optimasi Hyperparameter LSTM... .pdf  # Bukti persetujuan
 │
-├── 03_Naskah_Skripsi/study2/       # 📝 NASKAH UTAMA (Markdown = source of truth)
-│   ├── BAB_1_PENDAHULUAN.md/.docx
-│   ├── BAB_2_LANDASAN_TEORI.md/.docx
-│   ├── BAB_3_METODE_PENELITIAN.md/.docx
-│   ├── BAB_4_HASIL_DAN_PEMBAHASAN.md  ← BELUM FINAL
-│   ├── BAB_5_PENUTUP.md               ← BELUM FINAL
-│   ├── DAFTAR_REFERENSI_STUDY2.md  # 36 referensi APA 7th
-│   ├── PROPOSAL_SEMPRO_BAB_I_III.docx  # ⭐ Bundel SEMPRO (Bab 1–3 + Cover + Daftar Pustaka)
-│   ├── PROPOSAL_SEMPRO_BAB_I_III.md
-│   ├── SKRIPSI_STUDY2_DRAFT.docx   # Draft gabungan Bab 1–5
+├── 03_Naskah_Skripsi/study2/       # 📝 Naskah Final SEMPRO & Presentasi
+│   ├── file final/                 # ⭐ Naskah siap cetak ACC (bab 1-3.docx & BAB 1-3.pdf)
+│   ├── PRESENTASI_SEMPRO_ZAINI_LEON_MOTION_FINAL.pptx  # ⭐ Slide presentasi final
+│   ├── SIMULASI_UJIAN_SEMPRO.docx/.md
 │   └── figures/
 │       ├── gambar_2_1_arsitektur_lstm.png
-│       ├── gambar_2_2_kerangka_pemikiran.png
-│       ├── gambar_3_1_alur_penelitian.png
+│       ├── gambar_2_2_kerangka_pemikiran.jpg
+│       ├── gambar_3_1_alur_tahapan.jpg
 │       ├── logo_unisnu.png
 │       └── KODE_DIAGRAM_DRAWIO.md  # Kode draw.io & Mermaid untuk diagram
 │
 ├── 04_Referensi_Ilmiah/            # 📚 33 PDF referensi terverifikasi
 │   ├── Referensi_Utama/            # 18 paper inti (Bitcoin, LSTM, RV, HPO)
-│   ├── Referensi_Tambahan/         # 15 paper pendukung (statistik, optimizer, dll)
-│   └── Arsip_Tidak_Dipakai/        # ⚠️ JANGAN dilampirkan ke Mendeley!
+│   └── Referensi_Tambahan/         # 15 paper pendukung (statistik, optimizer, dll)
 │
 ├── 05_Source_Code/
 │   ├── data/study2/                # Data RV harian beku (hash SHA-256 terkunci)
-│   ├── generators/                 # Kompilator Markdown → DOCX standar UNISNU
-│   │   ├── generate_sempro_study2.py    # Generator PROPOSAL_SEMPRO_BAB_I_III.docx
-│   │   ├── generate_bab1_study2.py
-│   │   ├── generate_bab2_study2.py
-│   │   ├── generate_bab3_study2.py
-│   │   └── generate_skripsi_study2.py   # Generator draft gabungan Bab 1–5
+│   ├── generators/                 # Generator presentasi Obsidian Ice Glass
+│   │   └── build_obsidian_ice_pptx.py
 │   ├── study2_volatility/          # 9 modul pipeline aktif
 │   │   ├── s2_config.py     # Konfigurasi path & parameter
 │   │   ├── s2_data.py       # Download & agregasi data Binance
@@ -120,17 +108,14 @@ jurnal/
 │   │   └── s2_runlog.py     # Provenance & audit jejak eksekusi
 │   └── results/study2/     # Hasil eksperimen (BEKU, tidak diubah lagi)
 │
-├── archive/study1/         # 🗄️ ARSIP Study 1 (prediksi harga) — tidak aktif
-│
-├── docs/                   # Dokumen protokol & audit
+├── docs/                   # Dokumen protokol & keterlacakan Study 2
 │   ├── STUDY2_PROTOCOL.md           # Protokol pre-registered
-│   ├── AUDIT_FINDINGS_STUDY2_20261029.md
-│   ├── TRACEABILITY.md              # Keterlacakan kode ↔ bab
-│   └── REFERENCE_AUDIT_STUDY2.md   # Audit 36 referensi
+│   ├── STUDY2_PROVENANCE.md         # Timeline eksperimen
+│   ├── STUDY2_GAP.md                # Analisis research gap
+│   ├── OUTLINE_SKRIPSI_STUDY2.md    # Outline Bab I-V
+│   └── TRACEABILITY.md              # Keterlacakan kode ↔ bab
 │
-├── references/             # 📦 Paket Mendeley siap impor
-│   ├── study2_references.ris       # ⭐ Import ke Mendeley (RIS format)
-│   ├── study2_references.bib       # BibTeX format
+├── references/             # 📦 Matriks literatur & panduan Mendeley
 │   ├── literature_matrix.csv       # Matriks 36 paper
 │   └── README_MENDELEY.md          # Panduan lengkap import Mendeley
 │
@@ -281,13 +266,11 @@ Kata-kata berikut sering terdeteksi plagiarisme Turnitin dan **harus diganti** d
 | Tahap | Status | File |
 |---|---|---|
 | Pengajuan Judul | ✅ **ACC Dospem** | `02_Pengajuan_Judul/done/` |
-| Bab 1 Pendahuluan | ✅ **Selesai** | `BAB_1_PENDAHULUAN.md/.docx` |
-| Bab 2 Landasan Teori | ✅ **Selesai** | `BAB_2_LANDASAN_TEORI.md/.docx` |
-| Bab 3 Metode Penelitian | ✅ **Selesai** | `BAB_3_METODE_PENELITIAN.md/.docx` |
-| Proposal SEMPRO Bab 1–3 | ✅ **Selesai (di-push ke GitHub)** | `PROPOSAL_SEMPRO_BAB_I_III.docx` |
-| Bab 4 Hasil & Pembahasan | ⬜ **Belum dikerjakan** | `BAB_4_HASIL_DAN_PEMBAHASAN.md` |
-| Bab 5 Penutup | ⬜ **Belum dikerjakan** | `BAB_5_PENUTUP.md` |
-| Setting Mendeley Manual | ⬜ **Belum — NEXT STEP** | `references/README_MENDELEY.md` |
+| Proposal SEMPRO Bab 1–3 | ✅ **ACC & Final Print** | `03_Naskah_Skripsi/study2/file final/bab 1-3.docx` & `BAB 1-3.pdf` |
+| Slide Presentasi SEMPRO | ✅ **Motion Final** | `03_Naskah_Skripsi/study2/PRESENTASI_SEMPRO_ZAINI_LEON_MOTION_FINAL.pptx` |
+| Simulasi Tanya Jawab | ✅ **Siap** | `03_Naskah_Skripsi/study2/SIMULASI_UJIAN_SEMPRO.docx` |
+| Bab 4 Hasil & Pembahasan | ⬜ **Belum dikerjakan** | Menyusul pasca SEMPRO (mengacu `docs/OUTLINE_SKRIPSI_STUDY2.md`) |
+| Bab 5 Penutup | ⬜ **Belum dikerjakan** | Menyusul pasca SEMPRO |
 
 **Next step yang harus dikerjakan:**
 1. Setting Mendeley — import `references/study2_references.ris` (36 referensi)
@@ -341,16 +324,8 @@ Setiap dokumen `.docx` yang dihasilkan generator mengikuti standar ini:
 # Jalankan semua unit test
 python -m pytest tests/ -v -p no:cacheprovider
 
-# Generate PROPOSAL SEMPRO (Bab 1–3 + Cover)
-python 05_Source_Code/generators/generate_sempro_study2.py
-
-# Generate draft gabungan Bab 1–5
-python 05_Source_Code/generators/generate_skripsi_study2.py
-
-# Generate per-bab
-python 05_Source_Code/generators/generate_bab1_study2.py
-python 05_Source_Code/generators/generate_bab2_study2.py
-python 05_Source_Code/generators/generate_bab3_study2.py
+# Render ulang slide PPTX Obsidian Ice
+python 05_Source_Code/generators/build_obsidian_ice_pptx.py
 
 # Git push ke GitHub
 git add -A
@@ -372,8 +347,7 @@ python -c "import hashlib, pathlib; print(hashlib.sha256(pathlib.Path('05_Source
 | **Contoh Proposal Dany (ACC)** | `01_Panduan_Kampus/contoh temen/contoh Proposal dany.pdf` | ⭐ Acuan susunan, format, dan gaya penulisan proposal |
 | **Daftar ISI Ghei** | `01_Panduan_Kampus/contoh temen/DAFTAR ISI ghei.docx` | Referensi format daftar isi |
 | **Template Pengajuan Judul** | `01_Panduan_Kampus/file contoh pengajuan judul.docx` | Template resmi formulir pengajuan judul |
-| **Daftar 36 Referensi** | `03_Naskah_Skripsi/study2/DAFTAR_REFERENSI_STUDY2.md` | Master list referensi APA 7th |
-| **Audit Referensi** | `docs/REFERENCE_AUDIT_STUDY2.md` | Status verifikasi setiap referensi |
+| **Outline Skripsi** | `docs/OUTLINE_SKRIPSI_STUDY2.md` | Outline resmi struktur Bab 1–5 |
 | **Panduan Mendeley** | `references/README_MENDELEY.md` | Langkah impor + lampirkan PDF |
 | **Roadmap TODO** | `TODO.MD` | Checklist progres & rencana kerja |
 | **Protokol Pre-registered** | `docs/STUDY2_PROTOCOL.md` | Desain eksperimen yang dikunci sebelum melihat hasil |

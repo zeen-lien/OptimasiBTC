@@ -13,7 +13,7 @@ Repositori ini memuat seluruh artefak komputasi, pipeline eksperimen, naskah aka
 >
 > **Hasil utama (jujur, kategori mixed):** LSTM-Optuna menghasilkan QLIKE 0,40333 — lebih rendah dari persistence (0,80521, DM *p* = 5,18×10⁻⁶) dan HAR-RV (0,46846, DM *p* = 0,05344). Superioritas terhadap HAR-RV belum signifikan pada α = 0,05. LSTM untuned justru memiliki QLIKE terendah (0,34422). Tidak ada perubahan baseline, metrik, split, seed, atau test window setelah hasil terlihat. Hasil dilaporkan apa adanya.
 >
-> **Naskah draf:** Bab 1–5 + 36 referensi di `03_Naskah_Skripsi/study2/` (Markdown = source of truth). DOCX: `SKRIPSI_STUDY2_DRAFT.docx`.
+> **Naskah final SEMPRO (ACC Pembimbing):** `03_Naskah_Skripsi/study2/file final/bab 1-3.docx` & `BAB 1-3.pdf`, beserta slide presentasi `PRESENTASI_SEMPRO_ZAINI_LEON_MOTION_FINAL.pptx`.
 >
 > **Peta repo:** lihat `PROJECT_STRUCTURE.md`.
 
@@ -27,7 +27,7 @@ Repositori ini memuat seluruh artefak komputasi, pipeline eksperimen, naskah aka
 | **NIM** | 231240001455 |
 | **Program Studi** | S1 Teknik Informatika |
 | **Fakultas** | Fakultas Sains dan Teknologi, UNISNU Jepara |
-| **Dosen Pembimbing** | Teguh Tamrin, S.Kom., M.Kom. (NIDN: 0620127603) |
+| **Dosen Pembimbing** | Teguh Tamrin, S.Kom., M.Kom. (NIY: 4 761220 17 235) |
 | **Tahun** | 2026 |
 | **Judul** | Optimasi Hyperparameter LSTM Menggunakan Algoritma Optuna pada Prediksi Volatilitas Bitcoin |
 
@@ -79,16 +79,15 @@ Penelitian ini menguji apakah optimasi hyperparameter LSTM berbasis Optuna (TPE 
 jurnal/
 ├── 01_Panduan_Kampus/           # Pedoman skripsi UNISNU & template pengajuan judul
 ├── 02_Pengajuan_Judul/          # Formulir pengajuan judul Study 2
-├── 03_Naskah_Skripsi/study2/    # Naskah Bab 1–5 (Markdown + DOCX draft)
-├── 04_Referensi_Ilmiah/         # 33 PDF aktif terverifikasi + 4 arsip; 0 referensi via akses kampus
+├── 03_Naskah_Skripsi/study2/    # Naskah final SEMPRO (file final/), simulasi ujian, & PPTX
+├── 04_Referensi_Ilmiah/         # 33 PDF aktif terverifikasi (Utama & Tambahan)
 ├── 05_Source_Code/
 │   ├── data/study2/             # Data RV harian beku (2.464 hari) + manifest hash
-│   ├── generators/              # Kompilator Markdown → DOCX format UNISNU
+│   ├── generators/              # Generator presentasi Obsidian Ice Glass (build_obsidian_ice_pptx.py)
 │   ├── results/study2/          # Hasil HPO, final run, metrik, dan figur Bab 4
 │   └── study2_volatility/       # 9 modul aktif: config, data, models, stats, HPO, final run, analyze, figures, runlog
-├── archive/study1/              # Arsip lengkap Study 1 (prediksi harga) — tidak aktif
-├── docs/                        # Protokol, audit, gap, provenance, keterlacakan
-├── references/                  # Paket Mendeley (RIS/BibTeX), matriks literatur 36 paper
+├── docs/                        # Protokol, gap, provenance, keterlacakan, & outline
+├── references/                  # Matriks literatur 36 paper & panduan Mendeley
 ├── tests/                       # 34 unit test Study 2 (100% PASS)
 ├── PROJECT_STRUCTURE.md         # Peta struktur detail
 ├── TODO.MD                      # Rencana kerja berurutan & checklist
@@ -116,11 +115,10 @@ python -c "import hashlib, pathlib; print(hashlib.sha256(pathlib.Path('05_Source
 # Harus: ec2e3fb42f9233b4e37f2f6a9a79cc0cd6a34e78c275c27b7e98e546e651e08b
 ```
 
-### 3. Kompilasi Naskah DOCX
-```bash
-python 05_Source_Code/generators/generate_skripsi_study2.py
+### 3. Kompilasi Presentasi SEMPRO
+```powershell
+python 05_Source_Code/generators/build_obsidian_ice_pptx.py
 ```
-Output: `03_Naskah_Skripsi/study2/SKRIPSI_STUDY2_DRAFT.docx`
 
 ### 4. Impor Referensi ke Mendeley
 Lihat panduan lengkap di [`references/README_MENDELEY.md`](file:///d:/OneDrive/Desktop/jurnal/references/README_MENDELEY.md).
@@ -133,9 +131,8 @@ Lihat panduan lengkap di [`references/README_MENDELEY.md`](file:///d:/OneDrive/D
 |---|---|
 | [`docs/STUDY2_PROTOCOL.md`](file:///d:/OneDrive/Desktop/jurnal/docs/STUDY2_PROTOCOL.md) | Protokol pre-registered (hash `72c75880…ba3`) |
 | [`docs/STUDY2_PROVENANCE.md`](file:///d:/OneDrive/Desktop/jurnal/docs/STUDY2_PROVENANCE.md) | Timeline apa-dilihat-kapan |
-| [`docs/AUDIT_FINDINGS_STUDY2_20261029.md`](file:///d:/OneDrive/Desktop/jurnal/docs/AUDIT_FINDINGS_STUDY2_20261029.md) | Temuan audit kode & metodologi |
 | [`docs/TRACEABILITY.md`](file:///d:/OneDrive/Desktop/jurnal/docs/TRACEABILITY.md) | Matriks keterlacakan kode ↔ bab skripsi |
-| [`docs/REFERENCE_AUDIT_STUDY2.md`](file:///d:/OneDrive/Desktop/jurnal/docs/REFERENCE_AUDIT_STUDY2.md) | Audit 36 referensi Study 2 |
+| [`docs/OUTLINE_SKRIPSI_STUDY2.md`](file:///d:/OneDrive/Desktop/jurnal/docs/OUTLINE_SKRIPSI_STUDY2.md) | Outline penyusunan naskah Study 2 |
 
 ---
 
@@ -143,8 +140,7 @@ Lihat panduan lengkap di [`references/README_MENDELEY.md`](file:///d:/OneDrive/D
 
 - Hasil dikategorikan **mixed**, bukan positif penuh. Label ini dilaporkan apa adanya.
 - Tidak ada perubahan baseline, metrik, split, seed, atau test window setelah hasil terlihat.
-- Study 1 (prediksi harga penutupan) telah diarsipkan di `archive/study1/` dengan README provenance.
-- Pemeriksaan Turnitin dan persetujuan pembimbing belum dapat diverifikasi dari repositori ini.
+- Pemeriksaan Turnitin untuk naskah akhir Bab I–V dijalankan terpisah melalui sistem kampus.
 
 ---
 
