@@ -6,12 +6,85 @@
 
 ---
 
-### IDENTITAS RESMI PENELITIAN
-* **Nama Mahasiswa:** Zaini Leon Musthofa Kamal
-* **NIM:** `231240001455`
+### IDENTITAS & JADWAL RESMI SEMINAR PROPOSAL
+* **Nama Mahasiswa:** Zaini Leon Musthofa Kamal (`NIM: 231240001455`)
 * **Program Studi:** Teknik Informatika (S-1) — FST UNISNU Jepara
-* **Dosen Pembimbing:** Teguh Tamrin, S.Kom., M.Kom. (`NIY. 4 761220 17 235`)
+* **Hari / Tanggal:** **Rabu, 23 Desember 2026**
+* **Waktu:** **08.30 – 09.00 WIB** *(total 30 menit — presentasi maks. 7–10 menit, sisanya tanya jawab)*
+* **Ruangan:** **Ex. Ruang Wadek 3 (211)**
+* **Skor Plagiarisme (Turnitin):** **`8%`**
+* **Dewan Penguji & Pembimbing:**
+  1. **Penguji I:** **Ir. Adi Sucipto, M.Kom.**
+  2. **Dosen Pembimbing:** **Teguh Tamrin, S.Kom., M.Kom.** (`NIY. 4 761220 17 235`)
+  3. **Penguji II:** **Nur Aeni Widiastuti, S.Pd., M.Kom.**
 * **Judul Resmi Proposal:** **Optimasi Hyperparameter LSTM Menggunakan Algoritma Optuna pada Peramalan Realized Volatility Bitcoin**
+
+> **🗣️ Salam Pembuka Wajib Saat Masuk / Mulai Presentasi (Hafalkan!):**
+> *"Assalamu'alaikum warahmatullahi wabarakatuh. Yang terhormat Bapak **Ir. Adi Sucipto, M.Kom.** dan Ibu **Nur Aeni Widiastuti, S.Pd., M.Kom.** selaku dosen penguji, serta Bapak **Teguh Tamrin, S.Kom., M.Kom.** selaku dosen pembimbing. Perkenalkan saya **Zaini Leon Musthofa Kamal** (`231240001455`). Izin mempresentasikan proposal skripsi saya yang berjudul **Optimasi Hyperparameter LSTM Menggunakan Algoritma Optuna pada Peramalan Realized Volatility Bitcoin**."*
+
+---
+
+## ⚡ CONTEKAN DARURAT H-2 SEMPRO (VERSI STICKY NOTE — PENDEK & SIAP HAFAL)
+
+> **Fokus di sini dulu!** Kalau waktumu mepet dan belum sempat nulis apa-apa, cukup salin **20 poin pendek** di bawah ini ke *sticky note*. Bahasanya dibikin seperti cara ngomong biasa biar gampang nempel di kepala dan langsung menjawab inti pertanyaan penguji.
+
+### 🎯 Kalau Disuruh Cerita Singkat ("Skripsimu Tentang Apa?")
+> *"Penelitian saya meramalkan **seberapa besar gejolak harga (volatilitas) Bitcoin besok** pakai AI **LSTM**. Supaya setelan LSTM-nya gak tebak-tebakan manual, saya pakai **Optuna** buat nyari setelan terbaik otomatis, dan semua datanya dijaga ketat biar **tidak ada data bocor dari masa depan**."*
+
+---
+
+### 📝 20 Soal Paling Sering Keluar (Jawaban 1–2 Kalimat untuk Sticky Note)
+
+1. **Kenapa pilih topik ini?**
+   → *"Harga Bitcoin buka 24 jam dan sering lonjak ekstrem. Model tradisional (HAR-RV/GARCH) kaku, sedangkan LSTM biasa kalau setelannya asal-asalan sering gagal ngalahin model sederhana."*
+2. **Kenapa meramalkan Realized Volatility (RV), bukan harga penutupan (*close*)?**
+   → *"Harga besok itu cenderung acak dan susah ditebak. Sedangkan **gejolaknya (volatilitas)** punya pola ngumpul (volatility clustering), dan RV ngukur gejolak asli dari data per jam seharian, bukan cuma harga penutupan."*
+3. **Kenapa pakai metode Kuantitatif Eksperimental?**
+   → *"Karena semua datanya berupa angka historis harga & volume per jam selama 7 tahun, dan kita menguji akurasi model serta hipotesis secara statistik."*
+4. **Apa hubungan skripsimu dengan Teknik Informatika?**
+   → *"Fokusnya di **AI & Data Science**: merancang pipeline Deep Learning (LSTM), optimasi otomatis (Optuna TPE), pengendalian anti-leakage, dan 34 skenario unit test kode."*
+5. **Apa bedanya / kebaruan (*novelty*) skripsimu dengan riset terdahulu?**
+   → *"Riset lain banyak yang nebak harga close, setel LSTM manual, dan sering bocor data (ngacak tanggal). Riset ini nebak **RV**, pakai **Optuna TPE**, dan menerapkan **4 lapis anti-bocor**."*
+6. **Kenapa pakai Bitcoin & ambil data dari Binance Vision?**
+   → *"Bitcoin aset kripto terbesar, dan Binance Vision itu arsip resmi paling lengkap dengan data spot 1 jam (`81` file bulanan) yang keasliannya bisa dicek pakai hash **SHA-256**."*
+7. **Bagaimana cara membersihkan datanya? (Aturan Amandemen A1)**
+   → *"Sehari penuh ada 24 jam (24 bar). Hari yang datanya bolong **`< 20 bar` dibuang** (cuma 1 hari yang kebuang: 19 Feb 2020), sedangkan **`20–23 bar` dipertahankan**. Total tersisa **2.464 hari valid**."*
+8. **Apa saja 6 fitur masukannya dan apa targetnya?**
+   → *"Targetnya **`log RV` besok**. Masukannya 6 ciri pasar sampai hari ini: **RV kemarin, lebar High-Low, volume, return absolut, rata-rata 5 hari, & rata-rata 22 hari**."*
+9. **Kenapa pakai LSTM, bukan metode klasik saja?**
+   → *"Model klasik seperti HAR-RV itu linier (garis lurus), sedangkan gejolak Bitcoin sifatnya non-linier. LSTM punya gerbang memori yang bisa nangkap pola beruntun jangka pendek maupun panjang."*
+10. **Kenapa harus pakai Optuna (TPE + MedianPruner)?**
+    → *"Biar gak nebak setelan LSTM (lookback, units, dropout, lr, batch) secara manual. TPE belajar dari percobaan sebelumnya supaya makin lama makin pintar, dan MedianPruner langsung nyetop trial yang jelek biar hemat waktu."*
+11. **Apa itu *Rolling-Origin* dan *Purge Gap*?**
+    → *"**Rolling-Origin** itu uji maju sesuai kalender (data lama melatih data baru, dilarang acak tanggal). **Purge Gap** itu jeda kosong `lookback + 1` hari antara latihan dan ujian biar jendela input tidak mengintip masa depan."*
+12. **Apa itu *Scaler per Fold* dan bagaimana menjaga data 2026?**
+    → *"Nilai rata-rata & standar deviasi untuk menyamakan skala angka **hanya dihitung dari data latih di tiap fold**, bukan seluruh dataset. Dan **273 hari tahun 2026 dikunci total** dari pelatihan maupun Optuna."*
+13. **Kenapa pakai QLIKE, bukan MSE/MAE saja?**
+    → *"Karena QLIKE (Patton, 2011) tahan terhadap derau data dan **menghukum >4× lebih berat** kalau model meremehkan bahaya (*under-forecast* — nebak besok tenang padahal pasar meledak). MAE & RMSE tetap dilaporkan sebagai pelengkap."*
+14. **Apa 4 model pembandingnya?**
+    → *"**Primer:** Persistence (tebakan besok = hari ini) & HAR-RV (regresi 1h, 7h, 22h). **Sekunder:** GARCH(1,1) (update bulanan) & LSTM Untuned (LSTM setelan standar tanpa Optuna)."*
+15. **Apa hipotesis penelitianmu ($H_0$ vs $H_1$)?**
+    → *"**H0:** LSTM-Optuna **tidak lebih akurat** dari Persistence & HAR-RV. **H1:** LSTM-Optuna **terbukti lebih akurat** (QLIKE lebih kecil secara nyata di data uji 2026)."*
+16. **Bagaimana cara membuktikan $H_1$ secara statistik?**
+    → *"Pakai uji **Diebold–Mariano** (koreksi HAC lag 5, $p < 0{,}05$) untuk cek menangnya nyata bukan hoki, ditambah **Moving-Block Bootstrap** (blok 20 hari × 10.000×) untuk cek ketahanan hasil, pada **5 seed**."*
+17. **Kenapa tidak bikin aplikasi Web / Android sekalian?**
+    → *"Sesuai batasan Bab I, skripsi ini fokus membuktikan keakuratan dan keabsahan statistik model AI-nya dulu. Bikin aplikasi sebelum modelnya teruji akurat justru berisiko bagi pengguna."*
+18. **Bagaimana kalau nanti hasil skripsimu kalah dari HAR-RV/Persistence?**
+    → *"Tidak gagal. Di Bab III sudah disiapkan 3 status hasil jujur (**Positive, Mixed, Negative**). Kalau kalah, itu tetap temuan ilmiah penting bahwa di bawah aturan anti-bocor ketat, model sederhana masih sangat kuat."*
+19. **Apa bukti programmu valid dan tidak ada bug?**
+    → *"Sudah diuji otomatis pakai **34 skenario unit test (`pytest`)** di 4 file tes (cek SHA-256, kalender, scaler per fold, purge gap, dan kesamaan tanggal uji), dan **100% lulus**."*
+20. **Apa keterbatasan penelitianmu?**
+    → *"Baru fokus 1 aset (Bitcoin), hanya memakai data harga & volume (belum pakai sentimen berita/on-chain), dan baru berupa model eksperimental."*
+
+---
+
+### 🔢 6 Angka Keramat Wajib Hafal
+* **81 file** → Data Binance Vision 1 jam (`Jan 2020 – Sep 2026`).
+* **2.464 hari** → Total hari valid (setelah buang `19 Feb 2020` karena `< 20 bar`).
+* **1.460 / 731 / 273** → Dev (`2020–2023`) / Val ikut Train Pool (`2024–2025`) / Uji (`2026`).
+* **6 fitur** → `log RV`, `log range`, `log volume`, `log absret`, `rv_mean_5`, `rv_mean_22`.
+* **50 trial, 5 fold, 5 seed** → Optuna TPE (`50` coba), CV (`5` lipatan), Evaluasi (`5` seed).
+* **34 unit test** → `pytest` lulus **100%**.
 
 ---
 
